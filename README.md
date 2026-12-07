@@ -6,7 +6,7 @@ A responsive website for a contemporary furniture showroom, built as a portfolio
 
 ## Features
 
-- **Homepage**: three rooms to explore, with hotspots that open the piece pictured. Also expanding room panels, a feature spread and a rail of new pieces.
+- **Homepage**: three rooms to explore, each with a card linking to its main piece. Also expanding room panels, a feature spread and a rail of new pieces.
 - **Catalogue**: 30 products. Filter by type, room and price, and sort. Switch between a gallery and a compact index. Filters are kept in the URL.
 - **Product pages**: finishes, dimensions, lead time and a "Will it fit?" checker that draws the piece against your wall to scale.
 - **Shortlist**: saved in `localStorage`, with finishes, a guide total and a quote request.
@@ -43,7 +43,7 @@ src/
 
 - **Brand and contact details**: `src/config/site.ts`, plus the title and description in `index.html`. Some page copy also mentions the brand.
 - **Colours and fonts**: the `@theme` block in `src/index.css`.
-- **Content**: `src/data/catalog.ts` holds the products, rooms and hotspots. Hotspot positions are percentages of the full photo. Each image needs `name.webp` and a smaller `name-sm.webp` in `public/images/`.
+- **Content**: `src/data/catalog.ts` holds the products and rooms. Each image needs `name.webp` and a smaller `name-sm.webp` in `public/images/`.
 - **Forms**: connect a form service or API where the code says "Demo only".
 
 ## Image credits

@@ -13,23 +13,22 @@ const framing: Record<string, { ratio: number; focus: number }> = {
 };
 
 /**
- * A photograph you can shop from. The picture covers the stage but keeps its own proportions,
- * so hotspots stay on their furniture at any size. On phones it pans sideways.
+ * A large room photograph with its main piece on a card. The picture covers the stage but keeps
+ * its own proportions. On phones it pans sideways.
  */
 export function RoomExplorer() {
   const [sceneIndex, setSceneIndex] = useState(0);
-  const [spot, setSpot] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
   const scene = scenes[sceneIndex];
   const { ratio, focus } = framing[scene.id];
-  const product = findProduct(scene.spots[spot].slug)!;
+  const product = findProduct(scene.piece)!;
 
-  // Bring the chosen piece to the middle when the room is wider than the screen.
+  // Bring the main piece to the middle when the room is wider than the screen.
   useEffect(() => {
     const el = scroller.current;
     if (!el || el.scrollWidth <= el.clientWidth) return;
-    el.scrollTo?.({ left: (scene.spots[spot].x / 100) * el.scrollWidth - el.clientWidth / 2, behavior: 'smooth' });
-  }, [scene, spot]);
+    el.scrollTo?.({ left: (scene.x / 100) * el.scrollWidth - el.clientWidth / 2, behavior: 'smooth' });
+  }, [scene]);
 
   const picture: CSSProperties = {
     width: `max(100cqw, ${ratio * 100}cqh)`,
@@ -43,30 +42,6 @@ export function RoomExplorer() {
         <div ref={scroller} className="no-scrollbar h-full overflow-x-auto overflow-y-hidden bg-putty">
           <div key={scene.id} style={picture} className="relative animate-page">
             <Photo name={scene.image} alt={scene.alt} priority sizes="(min-width: 1024px) 100vw, 220vw" />
-            {scene.spots.map((s, i) => {
-              const p = findProduct(s.slug)!;
-              const on = i === spot;
-              return (
-                <button
-                  key={s.slug}
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={`Show ${p.name}, ${p.kind.toLowerCase()}`}
-                  onClick={() => setSpot(i)}
-                  style={{ left: `${s.x}%`, top: `${s.y}%` }}
-                  className="group absolute flex h-11 w-11 -translate-1/2 items-center justify-center rounded-full"
-                >
-                  <span
-                    aria-hidden
-                    className={`absolute h-8 w-8 rounded-full border-2 border-chalk bg-char/60 shadow-[0_1px_6px_rgb(36_34_32/0.35)] transition-[scale,opacity] duration-500 ease-settle ${on ? '' : 'scale-50 opacity-0 group-hover:scale-90 group-hover:opacity-100'}`}
-                  />
-                  <span
-                    aria-hidden
-                    className="relative h-3.5 w-3.5 rounded-full bg-chalk shadow-[0_0_0_5px_rgb(36_34_32/0.45)]"
-                  />
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>
@@ -89,10 +64,7 @@ export function RoomExplorer() {
               key={s.id}
               type="button"
               aria-pressed={i === sceneIndex}
-              onClick={() => {
-                setSceneIndex(i);
-                setSpot(0);
-              }}
+              onClick={() => setSceneIndex(i)}
               className={`min-h-12 shrink-0 border-t-2 px-2 text-sm whitespace-nowrap transition-colors ${i === sceneIndex ? 'border-oak font-semibold text-char' : 'border-transparent text-umber hover:text-char'}`}
             >
               {s.label}

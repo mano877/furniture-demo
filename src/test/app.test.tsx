@@ -23,8 +23,8 @@ describe('catalogue', () => {
       expect(existsSync(`public/images/${image}.webp`), image).toBe(true);
     }
   });
-  it('points every hotspot at a real piece', () => {
-    for (const s of scenes.flatMap((x) => x.spots)) expect(findProduct(s.slug), s.slug).toBeDefined();
+  it('points every homepage room at a real piece', () => {
+    for (const s of scenes) expect(findProduct(s.piece), s.piece).toBeDefined();
   });
   it('has pieces for every type and room', () => {
     for (const c of categories) expect(filterProducts({ category: c.slug }).length, c.slug).toBeGreaterThan(1);
@@ -68,8 +68,7 @@ describe('app', () => {
     const user = userEvent.setup();
     renderAt('/');
     const explorer = screen.getByRole('region', { name: /explore our rooms/i });
-    await user.click(within(explorer).getByRole('button', { name: /show baulk/i }));
-    expect(within(explorer).getByRole('link')).toHaveAttribute('href', '/furniture/baulk-table');
+    expect(within(explorer).getByRole('link')).toHaveAttribute('href', '/furniture/tarn-sofa');
     await user.click(within(explorer).getByRole('button', { name: 'The garden room' }));
     expect(within(explorer).getByRole('link')).toHaveAttribute('href', '/furniture/cane-credenza');
   });

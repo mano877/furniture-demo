@@ -492,8 +492,9 @@ export interface Scene {
   label: string;
   image: string;
   alt: string;
-  /** Positions are percentages of the full photograph. */
-  spots: { slug: string; x: number; y: number }[];
+  /** Slug of the main piece, and how far across the photograph it sits, as a percentage. */
+  piece: string;
+  x: number;
 }
 
 /** Rooms that can be explored on the homepage. */
@@ -503,31 +504,24 @@ export const scenes: Scene[] = [
     label: 'The pavilion',
     image: 'room-pavilion',
     alt: 'Wide living room with a grey sofa, timber coffee table and leather lounge chairs',
-    spots: [
-      { slug: 'tarn-sofa', x: 66, y: 70 },
-      { slug: 'baulk-table', x: 58.5, y: 78 },
-      { slug: 'kestrel-chair', x: 85, y: 78 },
-    ],
+    piece: 'tarn-sofa',
+    x: 66,
   },
   {
     id: 'corner',
     label: 'The corner apartment',
     image: 'room-sunlit',
     alt: 'Sunlit apartment with white armchairs and a round oak coffee table',
-    spots: [
-      { slug: 'quarter-chair', x: 32.7, y: 58 },
-      { slug: 'orbit-table', x: 57.5, y: 67 },
-    ],
+    piece: 'quarter-chair',
+    x: 32.7,
   },
   {
     id: 'garden',
     label: 'The garden room',
     image: 'credenza',
     alt: 'Green room with a cane credenza, round mirror and large plants',
-    spots: [
-      { slug: 'cane-credenza', x: 42, y: 64 },
-      { slug: 'spool-stool', x: 91, y: 70 },
-    ],
+    piece: 'cane-credenza',
+    x: 42,
   },
 ];
 
