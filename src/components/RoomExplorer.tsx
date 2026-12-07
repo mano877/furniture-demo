@@ -1,4 +1,4 @@
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { findProduct, scenes } from '../data/catalog';
@@ -54,9 +54,16 @@ export function RoomExplorer() {
                   aria-label={`Show ${p.name}, ${p.kind.toLowerCase()}`}
                   onClick={() => setSpot(i)}
                   style={{ left: `${s.x}%`, top: `${s.y}%` }}
-                  className={`absolute flex h-11 w-11 -translate-1/2 items-center justify-center rounded-full shadow-lg ring-4 transition-[background-color,color,box-shadow,scale] duration-300 ease-settle hover:scale-110 ${on ? 'bg-char text-oak-light ring-chalk' : 'bg-chalk text-char ring-chalk/35'}`}
+                  className="group absolute flex h-11 w-11 -translate-1/2 items-center justify-center rounded-full"
                 >
-                  <Plus className={`h-5 w-5 transition-transform duration-500 ease-settle ${on ? 'rotate-45' : ''}`} />
+                  <span
+                    aria-hidden
+                    className={`absolute h-8 w-8 rounded-full border-2 border-chalk bg-char/60 shadow-[0_1px_6px_rgb(36_34_32/0.35)] transition-[scale,opacity] duration-500 ease-settle ${on ? '' : 'scale-50 opacity-0 group-hover:scale-90 group-hover:opacity-100'}`}
+                  />
+                  <span
+                    aria-hidden
+                    className="relative h-3.5 w-3.5 rounded-full bg-chalk shadow-[0_0_0_5px_rgb(36_34_32/0.45)]"
+                  />
                 </button>
               );
             })}

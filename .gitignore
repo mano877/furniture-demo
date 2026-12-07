@@ -25,9 +25,6 @@ coverage/
 # Deployment tool state
 .vercel/
 
-# Local AI/editor tool settings
-.claude/
-
 # Editors and IDEs
 .vscode/*
 !.vscode/extensions.json

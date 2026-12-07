@@ -516,7 +516,7 @@ export const scenes: Scene[] = [
     alt: 'Sunlit apartment with white armchairs and a round oak coffee table',
     spots: [
       { slug: 'quarter-chair', x: 32.7, y: 58 },
-      { slug: 'orbit-table', x: 46, y: 66 },
+      { slug: 'orbit-table', x: 57.5, y: 67 },
     ],
   },
   {
